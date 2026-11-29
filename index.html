@@ -1,349 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Website Taken Down</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #060913 100%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 20px;
-      overflow: hidden;
-      position: relative;
-    }
-    .ambient-red, .ambient-blue {
-      position: fixed;
-      width: 45vw;
-      height: 45vw;
-      border-radius: 50%;
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .ambient-red {
-      top: -10%;
-      left: -10%;
-      background: rgba(239, 68, 68, 0.22);
-      animation: pulseGlow 1.4s infinite alternate;
-    }
-    .ambient-blue {
-      bottom: -10%;
-      right: -10%;
-      background: rgba(59, 130, 246, 0.22);
-      animation: pulseGlow 1.4s infinite alternate-reverse;
-    }
-    @keyframes pulseGlow {
-      0% { opacity: 0.25; transform: scale(0.95); }
-      100% { opacity: 0.85; transform: scale(1.08); }
-    }
-    .tape-wrap {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .tape {
-      position: absolute;
-      width: 140%;
-      left: -20%;
-      background: repeating-linear-gradient(
-        -45deg,
-        #facc15,
-        #facc15 18px,
-        #0f172a 18px,
-        #0f172a 36px
-      );
-      color: #0f172a;
-      font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 6px 0;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      display: flex;
-      justify-content: space-around;
-      opacity: 0.85;
-    }
-    .tape span {
-      background: #facc15;
-      padding: 0 12px;
-      border-radius: 2px;
-    }
-    .tape-top { top: 11%; transform: rotate(-4deg); }
-    .tape-bottom { bottom: 9%; transform: rotate(3deg); }
-    .card {
-      position: relative;
-      z-index: 10;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 28px;
-      padding: 36px 32px 38px;
-      max-width: 500px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-    .siren-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      display: flex;
-    }
-    .siren-red { flex: 1; background: #ef4444; animation: flashRed 0.7s infinite alternate; }
-    .siren-white { width: 18%; background: #ffffff; animation: flashWhite 0.35s infinite alternate; }
-    .siren-blue { flex: 1; background: #3b82f6; animation: flashBlue 0.7s infinite alternate; }
-    @keyframes flashRed { 0% { opacity: 0.2; } 100% { opacity: 1; box-shadow: 0 0 24px #ef4444; } }
-    @keyframes flashWhite { 0% { opacity: 0.15; } 100% { opacity: 0.95; box-shadow: 0 0 18px #ffffff; } }
-    @keyframes flashBlue { 0% { opacity: 1; box-shadow: 0 0 24px #3b82f6; } 100% { opacity: 0.2; } }
-    .scene-wrap {
-      position: relative;
-      margin: 0 auto 12px;
-      width: 300px;
-      height: 230px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .speech-bubble {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(6px) scale(0.9);
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
-    }
-    .speech-bubble::after {
-      content: "";
-      position: absolute;
-      bottom: -6px;
-      left: 22px;
-      border-width: 6px 6px 0;
-      border-style: solid;
-      border-color: #ffffff transparent;
-    }
-    .scene-wrap:hover .speech-bubble,
-    .scene-wrap.active .speech-bubble {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ef4444;
-      animation: dotPing 1.2s infinite;
-    }
-    @keyframes dotPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.4; } }
-    h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-      background: linear-gradient(to bottom, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    p {
-      color: #94a3b8;
-      font-size: 1rem;
-      line-height: 1.6;
-      max-width: 390px;
-      margin: 0 auto;
-    }
-    .car-idle { animation: carBounce 0.9s ease-in-out infinite alternate; }
-    .car-siren-red { animation: flashRed 0.5s infinite alternate; }
-    .car-siren-blue { animation: flashBlue 0.5s infinite alternate; }
-    .cop-body { transform-origin: 165px 215px; animation: bodyBreathe 2.8s ease-in-out infinite; }
-    .head-bob { transform-origin: 165px 130px; animation: headBob 2.8s ease-in-out infinite; }
-    .arm-group { transform-origin: 204px 160px; animation: liftDonut 2.8s ease-in-out infinite; }
-    .bite-chunk { opacity: 0; animation: showBite 2.8s steps(1, end) infinite; }
-    .mouth-open { transform-origin: 165px 111px; animation: chewMouth 2.8s ease-in-out infinite; }
-    .nom-text { opacity: 0; animation: nomFloat 2.8s ease-out infinite; }
-    .crumb-1 { animation: crumbFall1 2.8s ease-out infinite; }
-    .crumb-2 { animation: crumbFall2 2.8s ease-out infinite; }
-    .crumb-3 { animation: crumbFall3 2.8s ease-out infinite; }
-    @keyframes carBounce { 0% { transform: translateY(0px); } 100% { transform: translateY(-1.5px); } }
-    @keyframes bodyBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015); } }
-    @keyframes liftDonut { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 34%, 58% { transform: rotate(-44deg) translate(-18px, -24px); } }
-    @keyframes headBob { 0%, 28%, 100% { transform: rotate(0deg) translateY(0); } 40%, 54% { transform: rotate(5deg) translateY(3px); } 68% { transform: rotate(-3deg) translateY(0); } }
-    @keyframes showBite { 0%, 39% { opacity: 0; } 40%, 92% { opacity: 1; } 93%, 100% { opacity: 0; } }
-    @keyframes chewMouth { 0%, 30%, 100% { transform: scale(0.75, 0.35); } 37% { transform: scale(1.3, 1.3); } 47%, 59%, 71% { transform: scale(0.95, 0.35); } 53%, 65% { transform: scale(1.15, 1.05); } }
-    @keyframes nomFloat { 0%, 38% { opacity: 0; transform: translate(0, 6px) scale(0.8); } 44% { opacity: 1; transform: translate(-6px, -6px) scale(1.05); } 72%, 100% { opacity: 0; transform: translate(-12px, -20px) scale(0.95); } }
-    @keyframes crumbFall1 { 0%, 40% { opacity: 0; transform: translate(0, 0); } 44% { opacity: 1; } 76%, 100% { opacity: 0; transform: translate(-14px, 32px); } }
-    @keyframes crumbFall2 { 0%, 43% { opacity: 0; transform: translate(0, 0); } 47% { opacity: 1; } 80%, 100% { opacity: 0; transform: translate(14px, 35px); } }
-    @keyframes crumbFall3 { 0%, 41% { opacity: 0; transform: translate(0, 0); } 45% { opacity: 1; } 78%, 100% { opacity: 0; transform: translate(-4px, 38px); } }
-  </style>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Website Taken Down</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#1e293b,#060913);color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding:20px;overflow:hidden;position:relative}
+.glow-r,.glow-b{position:fixed;width:45vw;height:45vw;border-radius:50%;filter:blur(110px);pointer-events:none}
+.glow-r{top:-10%;left:-10%;background:rgba(239,68,68,.24);animation:glow 1.3s infinite alternate}
+.glow-b{bottom:-10%;right:-10%;background:rgba(59,130,246,.24);animation:glow 1.3s infinite alternate-reverse}
+@keyframes glow{0%{opacity:.25;transform:scale(.95)}100%{opacity:.9;transform:scale(1.08)}}
+.tape{position:fixed;width:140%;left:-20%;background:repeating-linear-gradient(-45deg,#facc15,#facc15 18px,#0f172a 18px,#0f172a 36px);color:#0f172a;font-weight:900;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 0;box-shadow:0 10px 25px rgba(0,0,0,.5);display:flex;justify-content:space-around;opacity:.9;pointer-events:none;z-index:1}
+.tape span{background:#facc15;padding:0 12px;border-radius:2px}
+.t-top{top:11%;transform:rotate(-4deg)}.t-bot{bottom:9%;transform:rotate(3deg)}
+.card{position:relative;z-index:10;background:rgba(15,23,42,.85);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:34px 30px 38px;max-width:490px;width:100%;text-align:center;box-shadow:0 30px 60px -15px rgba(0,0,0,.75);overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;height:6px;display:flex}
+.b-r{flex:1;background:#ef4444;animation:fr .6s infinite alternate}
+.b-w{width:16%;background:#fff;animation:fw .3s infinite alternate}
+.b-b{flex:1;background:#3b82f6;animation:fb .6s infinite alternate}
+@keyframes fr{0%{opacity:.2}100%{opacity:1;box-shadow:0 0 22px #ef4444}}
+@keyframes fw{0%{opacity:.15}100%{opacity:.95;box-shadow:0 0 16px #fff}}
+@keyframes fb{0%{opacity:1;box-shadow:0 0 22px #3b82f6}100%{opacity:.2}}
+.scene{position:relative;margin:0 auto 10px;width:300px;height:225px;cursor:pointer;user-select:none}
+.bubble{position:absolute;top:10px;right:10px;background:#fff;color:#0f172a;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(6px) scale(.9);transition:.25s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-6px;left:22px;border-width:6px 6px 0;border-style:solid;border-color:#fff transparent}
+.scene:hover .bubble,.scene.active .bubble{opacity:1;transform:translateY(0) scale(1)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fca5a5;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:ping 1.2s infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.4}}
+h1{font-size:1.9rem;font-weight:800;margin-bottom:10px;color:#f8fafc}
+p{color:#94a3b8;font-size:1rem;line-height:1.6;max-width:380px;margin:0 auto}
+.car{animation:cb .8s ease-in-out infinite alternate}
+.sr{animation:fr .45s infinite alternate}.sb{animation:fb .45s infinite alternate}
+.head{transform-origin:165px 130px;animation:hb 2.6s ease-in-out infinite}
+.arm{transform-origin:204px 160px;animation:ld 2.6s ease-in-out infinite}
+.bite{opacity:0;animation:bt 2.6s steps(1,end) infinite}
+.mouth{transform-origin:165px 112px;animation:cm 2.6s ease-in-out infinite}
+.nom{opacity:0;animation:nf 2.6s ease-out infinite}
+.c1{animation:cf1 2.6s ease-out infinite}.c2{animation:cf2 2.6s ease-out infinite}
+@keyframes cb{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
+@keyframes ld{0%,100%{transform:rotate(0)}34%,58%{transform:rotate(-44deg) translate(-18px,-24px)}}
+@keyframes hb{0%,28%,100%{transform:rotate(0)}40%,54%{transform:rotate(5deg) translateY(3px)}68%{transform:rotate(-3deg)}}
+@keyframes bt{0%,39%{opacity:0}40%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes cm{0%,30%,100%{transform:scale(.75,.35)}37%{transform:scale(1.3,1.3)}47%,59%,71%{transform:scale(.95,.35)}53%,65%{transform:scale(1.15,1.05)}}
+@keyframes nf{0%,38%{opacity:0;transform:translate(0,6px)}44%{opacity:1;transform:translate(-6px,-6px)}72%,100%{opacity:0;transform:translate(-12px,-20px)}}
+@keyframes cf1{0%,40%{opacity:0}44%{opacity:1}76%,100%{opacity:0;transform:translate(-14px,32px)}}
+@keyframes cf2{0%,43%{opacity:0}47%{opacity:1}80%,100%{opacity:0;transform:translate(14px,35px)}}
+</style>
 </head>
 <body>
-  <div class="ambient-red"></div>
-  <div class="ambient-blue"></div>
-
-  <div class="tape-wrap">
-    <div class="tape tape-top">
-      <span>Privacy Restricted</span>
-      <span>Site Taken Down</span>
-      <span>Privacy Restricted</span>
-      <span>Site Taken Down</span>
-    </div>
-    <div class="tape tape-bottom">
-      <span>Do Not Cross</span>
-      <span>Privacy Compliance</span>
-      <span>Do Not Cross</span>
-      <span>Privacy Compliance</span>
-    </div>
+<div class="glow-r"></div><div class="glow-b"></div>
+<div class="tape t-top"><span>Privacy Restricted</span><span>Site Taken Down</span><span>Privacy Restricted</span></div>
+<div class="tape t-bot"><span>Do Not Cross</span><span>Privacy Compliance</span><span>Do Not Cross</span></div>
+<div class="card">
+  <div class="bar"><div class="b-r"></div><div class="b-w"></div><div class="b-b"></div></div>
+  <div class="scene" onclick="this.classList.toggle('active')" title="Click officer">
+    <div class="bubble">Mmm... sprinkled! 🍩</div>
+    <svg viewBox="0 0 300 225" width="300" height="225" xmlns="http://w3.org">
+      <ellipse cx="150" cy="212" rx="125" ry="9" fill="rgba(0,0,0,.55)"/>
+      <g class="car" transform="translate(14,92)">
+        <rect x="44" y="12" width="16" height="7" rx="3" fill="#ef4444" class="sr"/>
+        <rect x="60" y="12" width="16" height="7" rx="3" fill="#3b82f6" class="sb"/>
+        <path d="M24 40 L38 19 L84 19 L98 40 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+        <polygon points="32,40 41,23 58,23 58,40" fill="#38bdf8" opacity=".35"/>
+        <polygon points="62,40 62,23 81,23 91,40" fill="#38bdf8" opacity=".35"/>
+        <rect x="10" y="40" width="104" height="32" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+        <rect x="38" y="42" width="46" height="28" rx="4" fill="#f8fafc"/>
+        <text x="61" y="58" font-size="8" font-weight="900" fill="#0f172a" text-anchor="middle">POLICE</text>
+        <circle cx="14" cy="54" r="4" fill="#fef08a"/>
+        <polygon points="10,54 -15,44 -15,64" fill="#fef08a" opacity=".18"/>
+        <circle cx="34" cy="72" r="13" fill="#020617" stroke="#475569" stroke-width="2.5"/><circle cx="34" cy="72" r="5" fill="#94a3b8"/>
+        <circle cx="92" cy="72" r="13" fill="#020617" stroke="#475569" stroke-width="2.5"/><circle cx="92" cy="72" r="5" fill="#94a3b8"/>
+      </g>
+      <path d="M106 210 C106 146,224 146,224 210 Z" fill="#1d4ed8"/>
+      <path d="M106 210 C106 146,165 146,165 210 Z" fill="#1e40af"/>
+      <rect x="110" y="194" width="110" height="12" rx="4" fill="#0f172a"/>
+      <rect x="157" y="192" width="16" height="16" rx="3" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+      <polygon points="148,146 165,163 154,169 142,151" fill="#f8fafc"/>
+      <polygon points="182,146 165,163 176,169 188,151" fill="#f8fafc"/>
+      <polygon points="161,161 169,161 171,192 165,196 159,192" fill="#0f172a"/>
+      <path d="M192 163 L201 166 L200 177 L192 182 L184 177 L183 166 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+      <rect x="153" y="124" width="24" height="24" rx="8" fill="#fdba74"/>
+      <g class="head">
+        <circle cx="128" cy="94" r="8.5" fill="#fdba74"/><circle cx="202" cy="94" r="8.5" fill="#fdba74"/>
+        <rect x="130" y="56" width="70" height="70" rx="33" fill="#fed7aa"/>
+        <ellipse cx="143" cy="102" rx="6.5" ry="3.5" fill="#fb7185" opacity=".45"/>
+        <ellipse cx="187" cy="102" rx="6.5" ry="3.5" fill="#fb7185" opacity=".45"/>
+        <path d="M134 82 L196 82" stroke="#cbd5e1" stroke-width="2.5"/>
+        <path d="M137 81 L161 81 L159 95 C158 100,141 100,139 94 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+        <path d="M169 81 L193 81 L191 94 C189 100,172 100,171 95 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+        <line x1="142" y1="84" x2="148" y2="95" stroke="#38bdf8" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <line x1="174" y1="84" x2="180" y2="95" stroke="#38bdf8" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        <ellipse class="mouth" cx="165" cy="110" rx="10" ry="7.5" fill="#7f1d1d"/>
+        <path d="M122 61 C122 35,208 35,208 61 L200 69 L130 69 Z" fill="#1e3a8a"/>
+        <rect x="128" y="64" width="74" height="7" fill="#0f172a"/>
+        <path d="M126 70 Q165 81 204 70 Q165 74 126 70 Z" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="165,43 172,48 169,56 161,56 158,48" fill="#facc15"/>
+      </g>
+      <text class="nom" x="115" y="110" font-size="12" font-weight="900" fill="#facc15">NOM!</text>
+      <circle class="c1" cx="158" cy="114" r="2.3" fill="#f59e0b"/>
+      <circle class="c2" cx="172" cy="116" r="2.5" fill="#f472b6"/>
+      <g class="arm">
+        <path d="M212 170 Q240 154 224 124" stroke="#1d4ed8" stroke-width="19" stroke-linecap="round" fill="none"/>
+        <g transform="translate(210,114)">
+          <circle cx="0" cy="0" r="19" fill="#d97706"/>
+          <path d="M-17 0 A17 17 0 1 1 17 0 C17 6 13 4 10 8 C7 13 3 9 0 13 C-3 9 -7 13 -10 8 C-13 4 -17 6 -17 0 Z" fill="#f472b6"/>
+          <circle cx="0" cy="0" r="6" fill="#131c31"/>
+                 <rect x="-10" y="-11" width="5.5" height="2.4" rx="1" transform="rotate(25 -10 -11)" fill="#fef08a"/>
+          <rect x="6" y="-10" width="5.5" height="2.4" rx="1" transform="rotate(-30 6 -10)" fill="#38bdf8"/>
+          <rect x="-12" y="2" width="5.5" height="2.4" rx="1" transform="rotate(-15 -12 2)" fill="#fff"/>
+          <g class="bite"><circle cx="-14" cy="-9" r="7" fill="#131c31"/><circle cx="-17" cy="-2" r="6" fill="#131c31"/><circle cx="-8" cy="-15" r="6" fill="#131c31"/></g>
+        </g>
+        <circle cx="222" cy="120" r="9.5" fill="#fed7aa"/>
+      </g>
+    </svg>
   </div>
-
-  <div class="card">
-    <div class="siren-bar">
-      <div class="siren-red"></div>
-      <div class="siren-white"></div>
-      <div class="siren-blue"></div>
-    </div>
-
-    <div class="scene-wrap" onclick="this.classList.toggle('active')" title="Click officer">
-      <div class="speech-bubble">Mmm... sprinkled! 🍩</div>
-
-      <svg viewBox="0 0 300 230" width="300" height="230" xmlns="http://w3.org">
-        <ellipse cx="150" cy="216" rx="125" ry="9" fill="rgba(0,0,0,0.55)" />
-
-        <!-- Police Cruiser -->
-        <g class="car-idle" transform="translate(14, 96)">
-          <rect x="44" y="12" width="16" height="7" rx="3" fill="#ef4444" class="car-siren-red" />
-          <rect x="60" y="12" width="16" height="7" rx="3" fill="#3b82f6" class="car-siren-blue" />
-          <path d="M24 40 L38 19 L84 19 L98 40 Z" fill="#1e293b" stroke="#334155" stroke-width="2" />
-          <polygon points="32,40 41,23 58,23 58,40" fill="#38bdf8" opacity="0.35" />
-          <polygon points="62,40 62,23 81,23 91,40" fill="#38bdf8" opacity="0.35" />
-          <rect x="10" y="40" width="104" height="32" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2" />
-          <rect x="38" y="42" width="46" height="28" rx="4" fill="#f8fafc" />
-          <text x="61" y="58" font-size="8" font-weight="900" fill="#0f172a" text-anchor="middle" font-family="sans-serif">POLICE</text>
-          <circle cx="14" cy="54" r="4" fill="#fef08a" />
-          <polygon points="10,54 -15,44 -15,64" fill="#fef08a" opacity="0.18" />
-          <circle cx="34" cy="72" r="13" fill="#020617" stroke="#475569" stroke-width="2.5" />
-          <circle cx="34" cy="72" r="5" fill="#94a3b8" />
-          <circle cx="92" cy="72" r="13" fill="#020617" stroke="#475569" stroke-width="2.5" />
-          <circle cx="92" cy="72" r="5" fill="#94a3b8" />
-        </g>
-
-        <!-- Cop Body & Utility Belt -->
-        <g class="cop-body">
-          <path d="M106 214 C106 150, 224 150, 224 214 Z" fill="#1d4ed8" />
-          <path d="M106 214 C106 150, 165 150, 165 214 Z" fill="#1e40af" />
-          <rect x="110" y="198" width="110" height="12" rx="4" fill="#0f172a" />
-          <rect x="157" y="196" width="16" height="16" rx="3" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" />
-          <rect x="122" y="196" width="14" height="15" rx="2" fill="#1e293b" />
-          <rect x="194" y="196" width="14" height="15" rx="2" fill="#1e293b" />
-          <polygon points="148,150 165,167 154,173 142,155" fill="#f8fafc" />
-          <polygon points="182,150 165,167 176,173 188,155" fill="#f8fafc" />
-          <polygon points="161,165 169,165 171,196 165,200 159,196" fill="#0f172a" />
-          <rect x="112" y="158" width="22" height="6" rx="3" transform="rotate(-24 112 158)" fill="#172554" />
-          <rect x="196" y="149" width="22" height="6" rx="3" transform="rotate(24 196 149)" fill="#172554" />
-          <path d="M192 167 L201 170 L200 181 L192 186 L184 181 L183 170 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" />
-          <circle cx="192" cy="176" r="2.5" fill="#fef9c3" />
-        </g>
-
-        <rect x="153" y="128" width="24" height="24" rx="8" fill="#fdba74" />
-        <!-- Officer Head & Aviators -->
-        <g class="head-bob">
-          <circle cx="128" cy="98" r="8.5" fill="#fdba74" />
-          <circle cx="202" cy="98" r="8.5" fill="#fdba74" />
-          <rect x="130" y="60" width="70" height="70" rx="33" fill="#fed7aa" />
-          <ellipse cx="143" cy="106" rx="6.5" ry="3.5" fill="#fb7185" opacity="0.45" />
-          <ellipse cx="187" cy="106" rx="6.5" ry="3.5" fill="#fb7185" opacity="0.45" />
-
-          <g>
-            <path d="M134 86 L196 86" stroke="#cbd5e1" stroke-width="2.5" />
-            <path d="M158 89 Q165 86 172 89" stroke="#cbd5e1" stroke-width="2" fill="none" />
-            <path d="M137 85 L161 85 L159 99 C158 104, 141 104, 139 98 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8" />
-            <line x1="142" y1="88" x2="148" y2="99" stroke="#38bdf8" stroke-width="2" opacity="0.45" stroke-linecap="round" />
-            <path d="M169 85 L193 85 L191 98 C189 104, 172 104, 171 99 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8" />
-            <line x1="174" y1="88" x2="180" y2="99" stroke="#38bdf8" stroke-width="2" opacity="0.45" stroke-linecap="round" />
-          </g>
-
-          <path d="M165 96 Q161 102 166 103" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" fill="none" />
-          <ellipse class="mouth-open" cx="165" cy="113" rx="10" ry="7.5" fill="#7f1d1d" />
-
-          <path d="M122 65 C122 39, 208 39, 208 65 L200 73 L130 73 Z" fill="#1e3a8a" />
-          <rect x="128" y="68" width="74" height="7" fill="#0f172a" />
-          <path d="M126 74 Q165 85 204 74 Q165 78 126 74 Z" fill="#020617" stroke="#1e293b" stroke-width="2" />
-          <polygon points="165,47 172,52 169,60 161,60 158,52" fill="#facc15" />
-        </g>
-
-        <text class="nom-text" x="115" y="114" font-size="12" font-weight="900" fill="#facc15" font-family="sans-serif">NOM!</text>
-        <circle class="crumb-1" cx="158" cy="118" r="2.3" fill="#f59e0b" />
-        <circle class="crumb-2" cx="172" cy="120" r="2.5" fill="#f472b6" />
-        <circle class="crumb-3" cx="164" cy="122" r="2" fill="#fef08a" />
-
-        <!-- Animated Arm & Doughnut with Bite Mark -->
-        <g class="arm-group">
-          <path d="M212 174 Q240 158 224 128" stroke="#1d4ed8" stroke-width="19" stroke-linecap="round" fill="none" />
-          <path d="M229 136 L219 130" stroke="#172554" stroke-width="6" stroke-linecap="round" />
-
-          <g transform="translate(210, 118)">
-            <circle cx="0" cy="0" r="19" fill="#d97706" />
-            <path d="M-17 0 A17 17 0 1 1 17 0 C17 6 13 4 10 8 C7 13 3 9 0 13 C-3 9 -7 13 -10 8 C-13 4 -17 6 -17 0 Z" fill="#f472b6" />
-            <circle cx="0" cy="0" r="6" fill="#131c31" />
-            <rect x="-10" y="-11" width="5.5" height="2.4" rx="1" transform="rotate(25 -10 -11)" fill="#fef08a" />
-            <rect x="6" y="-10" width="5.5" height="2.4" rx="1" transform="rotate(-30 6 -10)" fill="#38bdf8" />
-            <rect x="-12" y="2" width="5.5" height="2.4" rx="1" transform="rotate(-15 -12 2)" fill="#ffffff" />
-            <rect x="8" y="3" width="5.5" height="2.4" rx="1" transform="rotate(40 8 3)" fill="#a7f3d0" />
-
-            <g class="bite-chunk">
-              <circle cx="-14" cy="-9" r="7" fill="#131c31" />
-              <circle cx="-17" cy="-2" r="6" fill="#131c31" />
-              <circle cx="-8" cy="-15" r="6" fill="#131c31" />
-            </g>
-          </g>
-
-          <circle cx="222" cy="124" r="9.5" fill="#fed7aa" />
-          <circle cx="216" cy="121" r="4.2" fill="#fdba74" />
-        </g>
-      </svg>
-    </div>
-
-    <div class="badge-pill">
-      <span class="pulse-dot"></span>
-      Notice • Privacy Compliance
-    </div>
-    <h1>Website Taken Down</h1>
-    <p>This website has been taken down due to privacy concerns.</p>
-  </div>
+  <div class="pill"><span class="dot"></span>Notice • Privacy Compliance</div>
+  <h1>Website Taken Down</h1>
+  <p>This website has been taken down due to privacy concerns.</p>
+</div>
 </body>
 </html>
