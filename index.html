@@ -3,87 +3,280 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site Taken Down</title>
+  <title>Website Taken Down</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      height: 100vh;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #0f172a;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
       color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 20px;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 24px;
+      padding: 40px 32px 36px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    /* Police Siren Light Bar */
+    .siren-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: flex;
+    }
+    .siren-red {
+      flex: 1;
+      background: #ef4444;
+      animation: flashRed 1.2s infinite alternate;
+    }
+    .siren-blue {
+      flex: 1;
+      background: #3b82f6;
+      animation: flashBlue 1.2s infinite alternate;
+    }
+    @keyframes flashRed {
+      0% { opacity: 0.25; box-shadow: none; }
+      100% { opacity: 1; box-shadow: 0 0 20px #ef4444; }
+    }
+    @keyframes flashBlue {
+      0% { opacity: 1; box-shadow: 0 0 20px #3b82f6; }
+      100% { opacity: 0.25; box-shadow: none; }
+    }
+    .badge-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-      color: #f87171;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #f8fafc;
     }
     p {
       color: #94a3b8;
-      max-width: 420px;
-      line-height: 1.5;
-      margin-bottom: 2rem;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .svg-wrap {
+      margin: 0 auto 14px;
+      width: 220px;
+      height: 210px;
+    }
+
+    /* Cop Animations */
+    .head-bob {
+      transform-origin: 110px 125px;
+      animation: headBob 2.6s ease-in-out infinite;
     }
     .arm-group {
-      transform-origin: 125px 135px;
-      animation: eatDonut 2.2s ease-in-out infinite;
+      transform-origin: 148px 155px;
+      animation: liftDonut 2.6s ease-in-out infinite;
     }
-    .chew-mouth {
-      transform-origin: 100px 92px;
-      animation: chew 2.2s ease-in-out infinite;
+    .brows {
+      animation: browRaise 2.6s ease-in-out infinite;
     }
-    @keyframes eatDonut {
-      0%, 100% { transform: rotate(0deg) translateY(0px); }
-      40%, 60% { transform: rotate(-38deg) translate(-12px, -18px); }
+    .eyes-open {
+      animation: hideOnBite 2.6s steps(1, end) infinite;
     }
-    @keyframes chew {
-      0%, 45%, 100% { transform: scaleY(1); }
-      55%, 70%, 85% { transform: scaleY(0.3); }
-      62%, 77% { transform: scaleY(1.2); }
+    .eyes-happy {
+      opacity: 0;
+      animation: showOnBite 2.6s steps(1, end) infinite;
+    }
+    .mouth-open {
+      transform-origin: 110px 104px;
+      animation: chewMouth 2.6s ease-in-out infinite;
+    }
+    .crumb-1 {
+      animation: crumbFall1 2.6s ease-out infinite;
+    }
+    .crumb-2 {
+      animation: crumbFall2 2.6s ease-out infinite;
+    }
+
+    @keyframes liftDonut {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      35%, 60% { transform: rotate(-42deg) translate(-16px, -22px); }
+    }
+    @keyframes headBob {
+      0%, 30%, 100% { transform: rotate(0deg) translateY(0); }
+      42%, 55% { transform: rotate(4deg) translateY(2px); }
+      68% { transform: rotate(-2deg) translateY(0); }
+    }
+    @keyframes browRaise {
+      0%, 30%, 100% { transform: translateY(0); }
+      38%, 60% { transform: translateY(-3px); }
+    }
+    @keyframes hideOnBite {
+      0%, 38%, 68%, 100% { opacity: 1; }
+      39%, 67% { opacity: 0; }
+    }
+    @keyframes showOnBite {
+      0%, 38%, 68%, 100% { opacity: 0; }
+      39%, 67% { opacity: 1; }
+    }
+    @keyframes chewMouth {
+      0%, 32%, 100% { transform: scale(0.7, 0.35); }
+      38% { transform: scale(1.25, 1.25); }
+      48%, 60%, 72% { transform: scale(0.95, 0.4); }
+      54%, 66% { transform: scale(1.1, 0.95); }
+    }
+    @keyframes crumbFall1 {
+      0%, 42% { opacity: 0; transform: translate(0, 0); }
+      46% { opacity: 1; }
+      75%, 100% { opacity: 0; transform: translate(-10px, 24px); }
+    }
+    @keyframes crumbFall2 {
+      0%, 45% { opacity: 0; transform: translate(0, 0); }
+      49% { opacity: 1; }
+      80%, 100% { opacity: 0; transform: translate(12px, 28px); }
     }
   </style>
 </head>
 <body>
-  <!-- Cartoon Cop Eating a Doughnut SVG -->
-  <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://w3.org">
-    <!-- Body / Uniform -->
-    <path d="M55 180 C55 130, 145 130, 145 180 Z" fill="#1e3a8a" />
-    <!-- Badge -->
-    <polygon points="122,148 125,154 131,155 126,159 128,165 122,162 116,165 118,159 113,155 119,154" fill="#facc15" />
-    <!-- Head -->
-    <circle cx="100" cy="85" r="32" fill="#fed7aa" />
-    <!-- Police Hat -->
-    <path d="M65 65 Q100 45 135 65 L128 73 L72 73 Z" fill="#1e3a8a" />
-    <rect x="65" y="70" width="70" height="6" rx="3" fill="#0f172a" />
-    <circle cx="100" cy="60" r="5" fill="#facc15" />
-    <!-- Eyes -->
-    <circle cx="89" cy="82" r="3.5" fill="#0f172a" />
-    <circle cx="111" cy="82" r="3.5" fill="#0f172a" />
-    <!-- Mouth -->
-    <ellipse class="chew-mouth" cx="100" cy="96" rx="7" ry="5" fill="#7f1d1d" />
-    <!-- Animated Arm & Doughnut -->
-    <g class="arm-group">
-      <!-- Arm -->
-      <path d="M135 145 Q155 135 145 115" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round" fill="none" />
-      <!-- Hand -->
-      <circle cx="143" cy="112" r="8" fill="#fed7aa" />
-      <!-- Doughnut -->
-      <circle cx="135" cy="105" r="14" fill="#d97706" />
-      <circle cx="135" cy="105" r="12" fill="#f472b6" />
-      <circle cx="135" cy="105" r="4.5" fill="#0f172a" />
-      <!-- Sprinkles -->
-      <line x1="130" y1="97" x2="133" y2="99" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
-      <line x1="141" y1="101" x2="143" y2="104" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-      <line x1="129" y1="110" x2="132" y2="112" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-    </g>
-  </svg>
+  <div class="card">
+    <div class="siren-bar">
+      <div class="siren-red"></div>
+      <div class="siren-blue"></div>
+    </div>
 
-  <h1>Website Taken Down</h1>
-  <p>This website has been taken down due to privacy concerns.</p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 220 210" width="220" height="210" xmlns="http://w3.org">
+        <!-- Soft Floor Shadow -->
+        <ellipse cx="110" cy="196" rx="68" ry="8" fill="rgba(0,0,0,0.45)" />
+
+        <!-- Torso / Police Shirt -->
+        <path d="M52 195 C52 142, 168 142, 168 195 Z" fill="#1d4ed8" />
+        <path d="M52 195 C52 142, 110 142, 110 195 Z" fill="#1e40af" />
+
+        <!-- Shirt Collar & Tie -->
+        <polygon points="94,142 110,158 100,164 88,147" fill="#eff6ff" />
+        <polygon points="126,142 110,158 120,164 132,147" fill="#eff6ff" />
+        <polygon points="106,156 114,156 116,188 110,194 104,188" fill="#0f172a" />
+
+        <!-- Shoulder Epaulettes -->
+        <rect x="58" y="150" width="20" height="6" rx="3" transform="rotate(-24 58 150)" fill="#172554" />
+        <rect x="142" y="142" width="20" height="6" rx="3" transform="rotate(24 142 142)" fill="#172554" />
+
+        <!-- Gold Police Badge -->
+        <path d="M136 160 L144 163 L143 173 L136 178 L129 173 L128 163 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" />
+        <circle cx="136" cy="169" r="2.5" fill="#fef08a" />
+
+        <!-- Neck -->
+        <rect x="98" y="122" width="24" height="22" rx="8" fill="#fdba74" />
+
+        <!-- Animated Head Group -->
+        <g class="head-bob">
+          <!-- Ears -->
+          <circle cx="74" cy="94" r="8" fill="#fdba74" />
+          <circle cx="146" cy="94" r="8" fill="#fdba74" />
+
+          <!-- Face -->
+          <rect x="76" y="58" width="68" height="68" rx="32" fill="#fed7aa" />
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="89" cy="101" rx="6" ry="3.5" fill="#fb7185" opacity="0.45" />
+          <ellipse cx="131" cy="101" rx="6" ry="3.5" fill="#fb7185" opacity="0.45" />
+
+          <!-- Eyebrows -->
+          <g class="brows">
+            <path d="M89 79 Q96 75 102 79" stroke="#451a03" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M118 79 Q124 75 131 79" stroke="#451a03" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Open Eyes -->
+          <g class="eyes-open">
+            <circle cx="96" cy="88" r="4.5" fill="#0f172a" />
+            <circle cx="94.5" cy="86.5" r="1.5" fill="#ffffff" />
+            <circle cx="124" cy="88" r="4.5" fill="#0f172a" />
+            <circle cx="122.5" cy="86.5" r="1.5" fill="#ffffff" />
+          </g>
+
+          <!-- Happy Squint Eyes (on bite) -->
+          <g class="eyes-happy">
+            <path d="M91 89 Q96 83 101 89" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M119 89 Q124 83 129 89" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Nose -->
+          <path d="M110 90 Q106 96 111 97" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+          <!-- Mouth -->
+          <ellipse class="mouth-open" cx="110" cy="106" rx="9" ry="7" fill="#7f1d1d" />
+
+          <!-- Police Hat -->
+          <path d="M68 62 C68 38, 152 38, 152 62 L144 70 L76 70 Z" fill="#1e3a8a" />
+          <rect x="74" y="65" width="72" height="7" fill="#0f172a" />
+          <!-- Hat Visor -->
+          <path d="M72 71 Q110 81 148 71 Q110 75 72 71 Z" fill="#020617" stroke="#1e293b" stroke-width="2" />
+          <!-- Hat Gold Emblem -->
+          <polygon points="110,46 116,50 114,58 106,58 104,50" fill="#facc15" />
+        </g>
+
+        <!-- Crumbs -->
+        <circle class="crumb-1" cx="104" cy="112" r="2" fill="#f59e0b" />
+        <circle class="crumb-2" cx="116" cy="114" r="2.2" fill="#f472b6" />
+
+        <!-- Animated Right Arm & Doughnut -->
+        <g class="arm-group">
+          <!-- Sleeve -->
+          <path d="M156 166 Q182 152 168 124" stroke="#1d4ed8" stroke-width="18" stroke-linecap="round" fill="none" />
+          <!-- Cuff -->
+          <path d="M172 132 L163 126" stroke="#172554" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Doughnut -->
+          <g transform="translate(154, 114)">
+            <!-- Dough Base -->
+            <circle cx="0" cy="0" r="18" fill="#d97706" />
+            <!-- Pink Frosting -->
+            <path d="M-16 0 A16 16 0 1 1 16 0 C16 6 12 4 9 8 C6 12 3 8 0 12 C-3 8 -6 12 -9 8 C-12 4 -16 6 -16 0 Z" fill="#f472b6" />
+            <!-- Doughnut Hole -->
+            <circle cx="0" cy="0" r="5.5" fill="#141d31" />
+            <!-- Sprinkles -->
+            <rect x="-9" y="-10" width="5" height="2.2" rx="1" transform="rotate(25 -9 -10)" fill="#fef08a" />
+            <rect x="6" y="-9" width="5" height="2.2" rx="1" transform="rotate(-30 6 -9)" fill="#38bdf8" />
+            <rect x="-11" y="2" width="5" height="2.2" rx="1" transform="rotate(-15 -11 2)" fill="#ffffff" />
+            <rect x="8" y="3" width="5" height="2.2" rx="1" transform="rotate(40 8 3)" fill="#a7f3d0" />
+          </g>
+
+          <!-- Hand gripping doughnut -->
+          <circle cx="166" cy="120" r="9" fill="#fed7aa" />
+          <circle cx="161" cy="117" r="4" fill="#fdba74" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="badge-pill">Notice • Privacy Compliance</div>
+    <h1>Website Taken Down</h1>
+    <p>This website has been taken down due to privacy concerns.</p>
+  </div>
 </body>
 </html>
